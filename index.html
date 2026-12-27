@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Property price estimator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <form id="form">
+      <h1>What is this home worth?</h1>
+      <p class="lead">Describe the property and get an estimated price for seven Indian cities.</p>
+
+      <fieldset>
+        <legend>Location and type</legend>
+        <div class="grid">
+          <label>City<select name="city"></select></label>
+          <label>Locality<input name="locality" list="localities" value="Bandra West" required><datalist id="localities"></datalist></label>
+          <label>Property type<select name="property_type"></select></label>
+          <label>Property age<select name="property_age"></select></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Size and layout</legend>
+        <div class="grid">
+          <label>Built-up area (sq ft)<input type="number" name="area_sqft" value="1755" min="1" required></label>
+          <label>Carpet area (sq ft)<input type="number" name="carpet_area_sqft" value="1269" min="1" required></label>
+          <label>Bedrooms<input type="number" name="bedrooms" value="3" min="0" required></label>
+          <label>Bathrooms<input type="number" name="bathrooms" value="3" min="0" required></label>
+          <label>Balconies<input type="number" name="balconies" value="2" min="0" required></label>
+          <label>Floor number<input type="number" name="floor_number" value="5" min="0" required></label>
+          <label>Total floors<input type="number" name="total_floors" value="20" min="1" required></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Finish and parking</legend>
+        <div class="grid">
+          <label>Furnishing<select name="furnishing"></select></label>
+          <label>Parking<select name="parking"></select></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Amenities</legend>
+        <div id="amenities" class="chips"></div>
+      </fieldset>
+
+      <button type="submit">Estimate price</button>
+    </form>
+
+    <aside>
+      <div class="sky"><div id="tower" aria-hidden="true"></div></div>
+      <p id="caption"></p>
+      <div id="result" aria-live="polite">
+        <p id="status">Your estimate will appear here.</p>
+        <p id="price"></p>
+        <p id="detail"></p>
+      </div>
+      <p class="note">This is a model estimate, not a formal valuation.</p>
+    </aside>
+  </main>
+  <script src="/script.js"></script>
+</body>
+</html>
